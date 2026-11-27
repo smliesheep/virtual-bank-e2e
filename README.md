@@ -6,7 +6,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > 用 **aiui**（配套测试框架）对开源项目 [GoldenThrust/Virtual-Bank](https://github.com/GoldenThrust/Virtual-Bank)
-> 做端到端测试：5 条自然语言计划、60 个步骤、全部通过，并顺带找出 4 个被测系统的问题。
+> 做端到端测试：5 条自然语言计划、60 个步骤、全部通过。
 
 这个仓库不是框架，而是**框架在真实系统上的落地案例**：
 计划怎么写的、断言为什么这么定、哪些场景这个 SUT 根本测不了，都在这里。
@@ -35,8 +35,6 @@
 | E4 | 跨币种转账 37 USD → EUR | `vb_e4_cross_currency` | ✅ 13 步 |
 | E7 | 交易流水断言 | 并入 E3 / E4 | ✅ |
 | E8 | 未登录访问受保护页（负向） | `vb_e8_permission` | ✅ 3 步 |
-| E5 | 借记卡支付 | — | ❌ SUT 只有 API、无页面 |
-| E6 | 绑定借记卡 | — | ❌ SUT 用户端无此功能 |
 
 > E5/E6 不是没写：`DebitCardList` 权限是 `IsAdminUser`，用户端只有 list/retrieve，
 > `debit_cards/urls.py` 为空，卡是开 CURRENT 账户时后端自动创建的。详见 [执行记录](docs/05-M5-执行记录.md)。
