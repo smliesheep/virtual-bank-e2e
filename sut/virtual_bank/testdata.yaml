@@ -1,0 +1,70 @@
+# Virtual-Bank 测试数据基线
+# 首次部署后按此表手工注册/开户，把真实账号回填到 account_no 字段
+# 每轮回归建议用新账号（vb_alice_<yyMMddHHmm>），避免流水/余额互相污染
+
+users:
+  alice:
+    username: vb_alice
+    password: "Passw0rd!"
+    email: vb_alice@example.com
+    phone: "13900000001"
+    first_name: Alice
+    last_name: Wang
+  bob:
+    username: vb_bob
+    password: "Passw0rd!"
+    email: vb_bob@example.com
+    phone: "13900000002"
+    first_name: Bob
+    last_name: Li
+  carol:            # 仅用于「余额不足 / 无权限」负向场景
+    username: vb_carol
+    password: "Passw0rd!"
+    email: vb_carol@example.com
+    phone: "13900000003"
+
+accounts:
+  alice_usd:
+    owner: alice
+    account_type: CURRENT
+    currency: USD
+    initial_balance: "5000.00"
+    account_no: ""        # 部署后回填
+  alice_cny:
+    owner: alice
+    account_type: SAVINGS
+    currency: CNY
+    initial_balance: "10000.00"
+    account_no: ""
+  bob_usd:
+    owner: bob
+    account_type: CURRENT
+    currency: USD
+    initial_balance: "1000.00"
+    account_no: ""
+
+cards:
+  alice_debit:
+    owner: alice
+    card_number: "6222021234567890"
+    expiry: "12/28"
+    cvv: "123"
+    currency: USD
+    limit: "2000.00"
+
+amounts:
+  e3_same_currency_usd: "100"
+  e4_cross_currency_usd: "50"
+  e5_card_payment_usd: "20"
+  e8_insufficient_usd: "999999"
+
+expected:
+  e3_alice_after: "4900.00"
+  e3_bob_after: "1100.00"
+  e5_debit_after: "1980.00"
+  # E4 到账金额 = 50 × 页面展示汇率，不写死，按运行时汇率反算
+
+notes:
+  - 金额一律用字符串，避免浮点误差
+  - 跨币种断言先读页面汇率，再算期望值
+  - E8 放最后执行：会制造失败流水

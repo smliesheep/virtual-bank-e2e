@@ -1,0 +1,21 @@
+# 端口重映射：本机 5432 已被 PostgreSQL 占用，容器 DB 改映射到 55432
+# 用法：docker compose -f docker-compose.yml -f ..\deploy\compose.override.yml up -d
+# 说明：容器内部端口不变（api 仍连 db:5432），只是宿主映射让开。
+# 注：`!override` 需要 Compose v2.24+（本机 v5.1 已支持），用于替换而非追加端口。
+
+services:
+  db:
+    ports: !override
+      - "55432:5432"
+
+  redis:
+    ports: !override
+      - "56379:6379"
+
+  api:
+    ports: !override
+      - "8030:8030"
+
+  client:
+    ports: !override
+      - "8040:8040"

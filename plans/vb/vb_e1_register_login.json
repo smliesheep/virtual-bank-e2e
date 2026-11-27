@@ -1,0 +1,391 @@
+{
+  "plan_id": "vb_e1_register_login",
+  "title": "E1 注册并登录",
+  "requirement": "打开注册页，用 vb_dave 完成注册（含头像上传与出生日期），注册成功后用同一账号登录，断言进入仪表盘",
+  "base_url": "http://localhost:8040",
+  "tags": [
+    "vb",
+    "e1",
+    "auth"
+  ],
+  "preconditions": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "navigate",
+      "target": null,
+      "value": "/register/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "打开注册页",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s2",
+      "action": "input",
+      "target": {
+        "description": "用户名输入框",
+        "hints": {
+          "text": null,
+          "label": "Username",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "username",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "vb_dave",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入用户名",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s3",
+      "action": "input",
+      "target": {
+        "description": "名输入框",
+        "hints": {
+          "text": null,
+          "label": "First name",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "first_name",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Dave",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入名",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s4",
+      "action": "input",
+      "target": {
+        "description": "姓输入框",
+        "hints": {
+          "text": null,
+          "label": "Last name",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "last_name",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Test",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入姓",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s5",
+      "action": "input",
+      "target": {
+        "description": "手机号输入框",
+        "hints": {
+          "text": null,
+          "label": "Phone number",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "phone_number",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "13900000009",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入手机号",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s6",
+      "action": "input",
+      "target": {
+        "description": "出生日期输入框",
+        "hints": {
+          "text": null,
+          "label": "Date of birth",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "date_of_birth",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "1995-01-01",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入出生日期",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s7",
+      "action": "input",
+      "target": {
+        "description": "头像上传控件",
+        "hints": {
+          "text": null,
+          "label": "Profile picture",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "profile_picture",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "E:\\实战项目\\测试\\sut\\virtual_bank\\assets\\avatar.png",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "上传头像",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s8",
+      "action": "input",
+      "target": {
+        "description": "邮箱输入框",
+        "hints": {
+          "text": null,
+          "label": "Email",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "email",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "vb_dave@example.com",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入邮箱",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s9",
+      "action": "input",
+      "target": {
+        "description": "密码输入框",
+        "hints": {
+          "text": null,
+          "label": "Password",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "password1",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Str0ngPass!x",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入密码",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s10",
+      "action": "input",
+      "target": {
+        "description": "确认密码输入框",
+        "hints": {
+          "text": null,
+          "label": "Password confirmation",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "password2",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Str0ngPass!x",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "确认密码",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s11",
+      "action": "click",
+      "target": {
+        "description": "注册提交按钮",
+        "hints": {
+          "text": "Sign Up",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "提交注册",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s12",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Need An Account"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言注册成功后跳转到登录页",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s13",
+      "action": "navigate",
+      "target": null,
+      "value": "/login/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "打开登录页",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s14",
+      "action": "input",
+      "target": {
+        "description": "用户名输入框",
+        "hints": {
+          "text": null,
+          "label": "Username",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "username",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "vb_dave",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入用户名",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s15",
+      "action": "input",
+      "target": {
+        "description": "密码输入框",
+        "hints": {
+          "text": null,
+          "label": "Password",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "password",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Str0ngPass!x",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入密码",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s16",
+      "action": "click",
+      "target": {
+        "description": "登录按钮",
+        "hints": {
+          "text": "Sign In",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "点击登录",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s17",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Welcome"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "确认登录成功",
+      "on_failure": "abort"
+    }
+  ],
+  "approved_high_risk": [],
+  "plan_hash": "e20f4f2c5ace9e12"
+}

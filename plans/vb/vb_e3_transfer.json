@@ -1,0 +1,272 @@
+{
+  "plan_id": "vb_e3_transfer",
+  "title": "E3 同币种转账 + 流水",
+  "requirement": "登录 vb_alice，通过 Quick Transfer 向 Bob 的 USD 账户转账 100，刷新仪表盘后断言出现 Recent Transactions 且包含 Bob Li 与 -$100.00",
+  "base_url": "http://localhost:8040",
+  "tags": [
+    "vb",
+    "e3",
+    "transfer"
+  ],
+  "preconditions": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "navigate",
+      "target": null,
+      "value": "/login/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "打开登录页",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s2",
+      "action": "input",
+      "target": {
+        "description": "用户名输入框",
+        "hints": {
+          "text": null,
+          "label": "Username",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "username",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "vb_alice",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入用户名",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s3",
+      "action": "input",
+      "target": {
+        "description": "密码输入框",
+        "hints": {
+          "text": null,
+          "label": "Password",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "password",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Passw0rd!",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入密码",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s4",
+      "action": "click",
+      "target": {
+        "description": "登录按钮",
+        "hints": {
+          "text": "Sign In",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "点击登录",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s5",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Quick Transfer"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "确认登录成功",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s6",
+      "action": "click",
+      "target": {
+        "description": "快捷转账按钮",
+        "hints": {
+          "text": "Quick Transfer",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "打开转账表单",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s7",
+      "action": "input",
+      "target": {
+        "description": "收款账号输入框",
+        "hints": {
+          "text": null,
+          "label": "Account Number",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "520244328110",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入收款账号",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s8",
+      "action": "input",
+      "target": {
+        "description": "转账金额输入框",
+        "hints": {
+          "text": null,
+          "label": "Amount",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "100",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L3",
+      "intent": "输入转账金额",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s9",
+      "action": "click",
+      "target": {
+        "description": "发送按钮",
+        "hints": {
+          "text": "Send",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L3",
+      "intent": "提交转账",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s10",
+      "action": "navigate",
+      "target": null,
+      "value": "/dashboard/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "刷新仪表盘",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s11",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Recent Transactions"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言流水区出现",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s12",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Bob Li"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言收款人出现在流水",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s13",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "-$100.00"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言出现 100 美元转出记录",
+      "on_failure": "abort"
+    }
+  ],
+  "approved_high_risk": [
+    "s8",
+    "s9"
+  ],
+  "plan_hash": "06690978745f9c5d"
+}

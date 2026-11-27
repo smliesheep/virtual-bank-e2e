@@ -1,0 +1,340 @@
+{
+  "plan_id": "vb_e2_create_account",
+  "title": "E2 开立多币种账户",
+  "requirement": "登录 vb_alice 后，通过账户菜单新增一个 JPY 账户（名称 Alice JPY），断言账户列表出现该账户",
+  "base_url": "http://localhost:8040",
+  "tags": [
+    "vb",
+    "e2",
+    "accounts"
+  ],
+  "preconditions": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "navigate",
+      "target": null,
+      "value": "/login/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "打开登录页",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s2",
+      "action": "input",
+      "target": {
+        "description": "用户名输入框",
+        "hints": {
+          "text": null,
+          "label": "Username",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "username",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "vb_alice",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入用户名",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s3",
+      "action": "input",
+      "target": {
+        "description": "密码输入框",
+        "hints": {
+          "text": null,
+          "label": "Password",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "password",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Passw0rd!",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入密码",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s4",
+      "action": "click",
+      "target": {
+        "description": "登录按钮",
+        "hints": {
+          "text": "Sign In",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "点击登录",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s5",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Quick Transfer"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "确认登录成功",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s6",
+      "action": "click",
+      "target": {
+        "description": "账户菜单图标",
+        "hints": {
+          "text": "account",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "打开账户菜单",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s6w",
+      "action": "wait",
+      "target": null,
+      "value": "800",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "等待账户面板展开",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s7",
+      "action": "input",
+      "target": {
+        "description": "新增账户名称输入框",
+        "hints": {
+          "text": null,
+          "label": null,
+          "placeholder": "+",
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "Alice JPY",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "输入新账户名",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s7w",
+      "action": "wait",
+      "target": null,
+      "value": "500",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "等待 change 事件处理",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s8",
+      "action": "click",
+      "target": {
+        "description": "余额展示区",
+        "hints": {
+          "text": "Available balance",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "点击空白处触发 change 事件",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s9",
+      "action": "select",
+      "target": {
+        "description": "币种下拉框",
+        "hints": {
+          "text": null,
+          "label": "Currency",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "currency",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "JPY",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "选择币种",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s10",
+      "action": "select",
+      "target": {
+        "description": "账户类型下拉框",
+        "hints": {
+          "text": null,
+          "label": "Account type",
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "account_type",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": "SAVINGS",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L1",
+      "intent": "选择账户类型",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s11",
+      "action": "click",
+      "target": {
+        "description": "创建账户按钮",
+        "hints": {
+          "text": "Create",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L3",
+      "intent": "提交创建账户",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s12",
+      "action": "navigate",
+      "target": null,
+      "value": "/dashboard/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "刷新仪表盘",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s13",
+      "action": "click",
+      "target": {
+        "description": "账户菜单图标",
+        "hints": {
+          "text": "account",
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": null,
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L2",
+      "intent": "再次打开账户菜单",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s14",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Alice JPY"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言新账户出现在列表",
+      "on_failure": "abort"
+    }
+  ],
+  "approved_high_risk": [
+    "s11"
+  ],
+  "plan_hash": "d2777b4c6aac47fe"
+}

@@ -1,0 +1,69 @@
+{
+  "plan_id": "vb_e8_permission",
+  "title": "E8 未登录访问受保护页面",
+  "requirement": "未登录直接访问 /dashboard/，断言被重定向到登录页（出现 Sign In 与用户名输入框）",
+  "base_url": "http://localhost:8040",
+  "tags": [
+    "vb",
+    "e8",
+    "negative"
+  ],
+  "preconditions": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "navigate",
+      "target": null,
+      "value": "/dashboard/",
+      "assertion": null,
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "未登录访问仪表盘",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s2",
+      "action": "assert_text",
+      "target": null,
+      "value": null,
+      "assertion": {
+        "kind": "contains",
+        "expected": "Sign In"
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言跳转到登录页",
+      "on_failure": "abort"
+    },
+    {
+      "id": "s3",
+      "action": "assert_element",
+      "target": {
+        "description": "用户名输入框",
+        "hints": {
+          "text": null,
+          "label": null,
+          "placeholder": null,
+          "aria_label": null,
+          "role": null,
+          "name": "username",
+          "test_id": null,
+          "nearby_text": null,
+          "container_text": null
+        },
+        "frame": null
+      },
+      "value": null,
+      "assertion": {
+        "kind": "visible",
+        "expected": null
+      },
+      "timeout_ms": 8000,
+      "risk": "L0",
+      "intent": "断言登录表单可见",
+      "on_failure": "abort"
+    }
+  ],
+  "approved_high_risk": [],
+  "plan_hash": "2c0a915f7f187253"
+}

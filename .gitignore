@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+.env
+artifacts/
+allure-report/
+allure-results/
+.pytest_cache/
+
+# 被测系统源码（测试时按需 clone）
+sut/Virtual-Bank/
+
+.idea/
+.vscode/
+.DS_Store

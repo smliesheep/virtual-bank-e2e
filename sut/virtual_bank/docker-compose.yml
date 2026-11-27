@@ -1,0 +1,84 @@
+# Virtual-Bank（GoldenThrust）本地测试环境
+# 说明：官方仓库的 compose 需要源码构建且把 Postgres 映射到 5432（本机已被占用）；
+#      这里直接用官方镜像 + 自写 compose，端口全部让开，镜像拉取走本机 Docker 镜像加速。
+# 启动：docker compose -f sut/virtual_bank/docker-compose.yml up -d
+# 停止：docker compose -f sut/virtual_bank/docker-compose.yml down
+# 清库：docker compose -f sut/virtual_bank/docker-compose.yml down -v
+
+name: virtual-bank
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: virtualbank
+    ports:
+      - "55432:5432"
+    volumes:
+      - vb_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d virtualbank"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    image: goldenthrust/virtual-bank
+    working_dir: /app/api
+    environment: &common
+      DEV: "True"
+      DJANGO_SETTINGS_MODULE: virtual_bank.settings
+      SECRET_KEY: "dev-secret-key-local-testing-only"
+      JWT_KEY: "dev-jwt-key-local-testing-only"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: virtualbank
+      REDIS_URL: redis://redis:6379/0
+      API_HOST: 0.0.0.0
+      API_PORT: "8030"
+      API_URL: http://api:8030
+      CLIENT_HOST: 0.0.0.0
+      CLIENT_PORT: "8040"
+      CLIENT_URL: http://localhost:8040
+      ALLOWED_HOSTS: "localhost:8030,127.0.0.1:8030,localhost:8040,127.0.0.1:8040,api,client,localhost,127.0.0.1"
+    command: python manage.py runserver 0.0.0.0:8030
+    ports:
+      - "8030:8030"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  client:
+    image: goldenthrust/virtual-bank
+    working_dir: /app/clients
+    entrypoint: ["/app/docker-client-entrypoint.sh"]
+    environment:
+      <<: *common
+      CLIENT_URL: http://localhost:8040
+    # 仅测试环境：浏览器侧 JS 需要能用 localhost 访问 API（容器内 API_URL=api:8030 浏览器解析不了）
+    volumes:
+      - ./overrides/base.html:/app/clients/users/templates/users/base.html:ro
+    command: python manage.py runserver 0.0.0.0:8040
+    ports:
+      - "8040:8040"
+    depends_on:
+      - api
+
+volumes:
+  vb_pgdata:
