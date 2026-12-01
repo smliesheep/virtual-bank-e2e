@@ -123,6 +123,13 @@ virtual-bank-e2e/
 
 - **aiui** —— 本仓库使用的测试框架（3 级定位 / 护栏 / 6 类证据）
 
+## 🔐 安全与密钥
+
+- 本仓库**没有任何真实 API key**：`docker-compose.yml` 里的 `POSTGRES_PASSWORD` / `SECRET_KEY` / `JWT_KEY`
+  都是本地一次性测试环境的默认值，可用 `sut/virtual_bank/.env`（已忽略）覆盖；
+- `testdata.yaml` 与计划里的账号密码（`Passw0rd!` 等）是本地 SUT 的测试数据，不对应任何线上系统；
+- 被测系统只监听 `localhost`，不要把这个 compose 暴露到公网。
+
 ## 📄 License
 
 [MIT](LICENSE)。被测系统 [GoldenThrust/Virtual-Bank](https://github.com/GoldenThrust/Virtual-Bank) 亦为 MIT。

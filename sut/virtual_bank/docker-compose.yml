@@ -4,6 +4,9 @@
 # 启动：docker compose -f sut/virtual_bank/docker-compose.yml up -d
 # 停止：docker compose -f sut/virtual_bank/docker-compose.yml down
 # 清库：docker compose -f sut/virtual_bank/docker-compose.yml down -v
+#
+# 凭据：下面的值都是「本地一次性测试环境」的默认值，不是任何线上密钥。
+#      需要覆盖时复制 .env.example 为 .env（已被 .gitignore 忽略），再用 --env-file 指定。
 
 name: virtual-bank
 
@@ -12,7 +15,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: virtualbank
     ports:
       - "55432:5432"
@@ -40,12 +43,12 @@ services:
     environment: &common
       DEV: "True"
       DJANGO_SETTINGS_MODULE: virtual_bank.settings
-      SECRET_KEY: "dev-secret-key-local-testing-only"
-      JWT_KEY: "dev-jwt-key-local-testing-only"
+      SECRET_KEY: ${SECRET_KEY:-local-dev-only-not-a-secret}
+      JWT_KEY: ${JWT_KEY:-local-dev-only-not-a-secret}
       DB_HOST: db
       DB_PORT: "5432"
       DB_USER: postgres
-      DB_PASSWORD: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       DB_NAME: virtualbank
       REDIS_URL: redis://redis:6379/0
       API_HOST: 0.0.0.0
